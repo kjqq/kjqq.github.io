@@ -43,3 +43,7 @@ table {
 h1,h2,h3{padding:0; margin:0;font-family: inherit;font-size: 100%;font-style: inherit;font-weight: inherit;}
 .ol_list li{list-style-type:disc;}
 .ol_list li a{text-decoration:underline;}
+.emoji {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif;
+  font-style: normal; /* 避免斜体导致部分浏览器无法渲染彩色 */
+}
