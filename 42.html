@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Quantumult X 新手入门教程</title>
+<link href="css/global.css" rel="stylesheet" type="text/css" />
+<link href="css/article_pc.css" rel="stylesheet" type="text/css" />
+<link href="css/article_app.css" rel="stylesheet" type="text/css" media="screen and (max-width:999px)" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-55EBF07KMP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-55EBF07KMP');
+</script>
+<style type="text/css">
+ol{padding:0; margin:0; padding-left:2em; margin-bottom:1.5em;}
+ol li{list-style:disc; line-height:2em;}
+h2{padding:0.5em 0;}
+h3{font-weight:bold; margin-top:1em; margin-bottom:0.5em;}
+</style>
+</head>
+
+<body>
+<header class="header">
+<div class="inner">
+<div class="logo"><strong>天天科技</strong></div>
+<div class="nav">
+<a href="https://www.kejitt.top/">首页</a>
+<a href="router.html">路由器</a>
+<a href="tv01.html">电视相关</a>
+<a href="app.html">软件使用技巧</a>
+<a href="about_us.html" target="_blank">关于我们</a>
+</div>
+</div>
+</header>
+
+<div class="container">
+<div class="left">
+<h1>Quantumult X 新手入门教程</h1>
+<div class="video">
+<h2><img style=" border-radius: 12px; border:1px solid #eee;" src="images/qx01.png" width="50" height="50" /> 一、Quantumult X 简介与下载</h2>
+<p>
+Quantumult X 简称“圈X”，是一款功能强大的网络工具，本文主要介绍它的代理功能。<br>
+Quantumult X 目前支持的协议：SS/SSR、Vmess、Vless、Trojan、HTTP(S)、Hysteria2、AnyTLS等。<br>
+Quantumult X 是一款付费App，9.99美元，需要用美区等AppleID账号登录 App Store 下载。<br>
+注册美国AppleID教程：<a href="https://github.com/ttcn/AppleID" target="_blank">https://github.com/ttcn/AppleID</a>
+</p>
+<h2>二、Quantumult X 添加节点，订阅链接</h2>
+<h3>1、通过机场订阅链接导入</h3>
+<ol>
+<li>机场网站有 Quantumult X 订阅链接的，直接复制订阅链接添加或一键导入使用。</li>
+<li>机场网站无 Quantumult X 订阅链接的，需要添加“资源解析器”再添加机场订阅使用。</li>
+<li><span>&#x2708;&#xFE0F;</span> 如何添加资源解析器？</li>
+打开 Quantumult X 配置文件，找到 [general] 位置，添加以下代码：<br>
+</ol>
+<p class="copy_layout">
+<span class="copy-text" id="copyButton1">复制</span>
+<span class="copy-content" id="copyText1">
+resource_parser_url = https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/resource-parser.js
+</span>
+</p>
+<p style="margin-bottom:0.5em;">备用：</p>
+<p class="copy_layout">
+<span class="copy-text" id="copyButton2">复制</span>
+<span class="copy-content" id="copyText2">
+resource_parser_url = https://fastly.jsdelivr.net/gh/KOP-XIAO/QuantumultX@master/Scripts/resource-parser.js
+</span>
+</p><br>
+<h3>2、通过 URL 和 扫码 添加节点</h3>
+<p>Quantumult X 支持SS/SSR节点链接和扫码添加、支持 Quantumult X 格式的节点链接添加和扫码添加，需要添加资源解析器。</p>
+
+<hr style="border:none; border-bottom:1px solid #EEE; margin-top:3em;">
+
+<h2><img style=" border-radius: 12px; border:1px solid #eee;" src="images/qx01.png" width="50" height="50" /> 第二部分：Quantumult X 策略组和分流规则，添加使用教程</h2>
+<h2>分流规则</h2>
+<h3>1、分流规则是什么？</h3>
+<ul>
+<li>分流规则可以实现不同的网站走不同的节点，自动让网站或App走指定的节点或策略组，不需要人工操作。</li>
+</ul>
+<h3>2、Quantumult X 分流规则类型</h3>
+<ul>
+<li>
+HOST / 域名匹配 / 例如：www.google.com<br>
+HOST-SUFFIX / 域名后缀匹配 / 例如：google.com<br>
+HOST-KEYWORD / 域名关键字匹配 / 例如：google<br>
+USER-AGENT / 用户代理匹配 / 例如：*TikTok*<br>
+IP-CIDR / IP匹配 / 例如：192.168.0.1/24<br>
+IP-CIDR / IPv6<br>
+GEOIP / IP数据库匹配 / 例如：US
+</li>
+</ul>
+<h3>3、添加分流规则</h3>
+<p>
+打开 Quantumylt X配置文件，找到 [filter_remote] 和 [filter_local] 位置可以添加<br>
+点击 分流规则 按钮也可以添加和引用分流规则。<br>
+分流规则（引用）示例：
+</p>
+<p class="copy_layout">
+<span class="copy-text" id="copyButton5">复制</span>
+<span class="copy-content" id="copyText5">
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/QuantumultX/Netflix/Netflix.list<br>
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/QuantumultX/TikTok/TikTok.list
+</span>
+</p>
+
+
+<h2>策略组</h2>
+<h3>1、策略组是什么？</h3>
+<ol>
+<li>策略组可以实现 自动切换节点、节点筛选、是否走代理等。</li>
+<li>策略组 需要配合分流规则 使用。</li>
+<li>策略组 可以包含多个节点和策略组</li>
+</ol>
+<h3>2、Quantumult X 自带 3 种策略。</h3>
+<ol>
+<li>PROXY（代理）</li>
+<li>DIRECT（直连）</li>
+<li>REJECT（拒绝）</li>
+</ol>
+
+<h3>3、Quantumult X 策略组类型</h3>
+<ol>
+<li>static 静态策略-手动选择节点</li>
+<li>available 健康检查-自动选择节点，从第一个节点开始检查是否可用，直到选择可用节点。</li>
+<li>round-robin 负载均衡-轮询调度，轮流调用节点使用，IP可能会一直变。</li>
+<li>dest-hash 随机负载均衡，但相同域名走同一个节点。</li>
+<li>url-latency-benchmark 自动测速-自动选择延迟低的节点。</li>
+</ol>
+
+<h3>4、添加策略组（重点）</h3>
+<ol style="margin-bottom:1em;">
+<li>打开 Quantumult X 配置文件，找到 [policy] 位置</li>
+<li>默认策略</li>
+</ol>
+<p class="copy_layout">
+<span class="copy-text" id="copyButton3">复制</span>
+<span class="copy-content" id="copyText3">
+static=default, proxy, direct, reject
+</span>
+</p>
+
+<ol style="margin-bottom:1em;">
+<li>筛选节点的策略组</li>
+</ol>
+<p class="copy_layout">
+<span class="copy-text" id="copyButton4">复制</span>
+<span class="copy-content" id="copyText4">
+static=HK 香港, server-tag-regex=香港|HK|🇭🇰, img-url=https://raw.githubusercontent.com/qmqv/flag/refs/heads/main/HK.png<br>
+static=US 美国, server-tag-regex=美国|US|🇺🇸, img-url=https://raw.githubusercontent.com/qmqv/flag/refs/heads/main/US.png<br>
+static=JP 日本, server-tag-regex=日本|JP|🇯🇵, img-url=https://raw.githubusercontent.com/qmqv/flag/refs/heads/main/JP.png<br>
+static=KR 韩国, server-tag-regex=韩国|KR|🇰🇷, img-url=https://raw.githubusercontent.com/qmqv/flag/refs/heads/main/KR.png<br>
+static=SG 新加坡, server-tag-regex=SG|新加坡|🇸🇬, img-url=https://raw.githubusercontent.com/qmqv/flag/refs/heads/main/SG.png<br>
+static=TW 台湾, server-tag-regex=TW|台湾|🇹🇼, img-url=https://raw.githubusercontent.com/qmqv/flag/refs/heads/main/TW.png<br>
+url-latency-benchmark=国际网络（自动选择节点）, server-tag-regex=^((?!(到期|剩余|流量|官网|重置)).)*$, check-interval=600, tolerance=20, img-url=system:globe
+static=Netflix, server-tag-regex=.*, img-url=play.circle.fill.system<br>
+static=Netflix, 国际网络（自动选择节点）, SG 新加坡, HK 香港, US 美国, server-tag-regex=^((?!(到期|剩余|流量|官网|重置)).)*$, img-url=play.circle.fill.system
+</span>
+</p>
+<h3><br>
+5、Quantumult X 懒人配置</h3>
+<p style="line-height:1.5;">
+分享几位大佬提供的配置规则：<br><br>
+Orz-3:<br>
+https://raw.githubusercontent.com/Orz-3/QuantumultX/master/Orz-3.conf<br><br>
+
+aixiaoo:<br>
+https://raw.githubusercontent.com/aixiaoo/QuanX/main/QuanX.conf<br><br>
+
+limbopro:<br>
+https://raw.githubusercontent.com/limbopro/Profiles4limbo/main/full.conf<br><br>
+
+w37fhy:<br>
+https://raw.githubusercontent.com/w37fhy/QuantumultX/master/QuantumultX_diy.conf
+</p>
+<hr style="border:none; border-bottom:1px solid #EEE; margin-top:3em;">
+<h2>Quantumult X 常见问题：</h2>
+
+<h3>1、Quantumult X 节点测试延迟，有两个延迟数据，分别是什么意思？</h3>
+分别代表 TCP 握手耗时 和 HTTP 响应耗时。<br>
+<strong>第一个延迟（TCP 握手）：</strong>本机与代理服务器之间建立 TCP 连接所花的时间。主要反映本地网络到节点服务器之间的基础连接和链路质量。<br>
+<strong>第二个延迟（HTTP 响应）：</strong>Quantumult X 通过该节点向测试网址（server_check_url）发送 HTTP 请求并收到响应的总耗时。
+一般看第二个（右边）延迟数据即可。
+<h3>2、Quantumult X App 图标默认是白低，如何恢复以前的深蓝色图标？</h3>
+可以在Quantumult X 设置 - 其它设置 - 应用图标 ，在这个里面选择图标。
+
+<h3>3、同一个 AppleID Quantumult X  支持安装几台设备？</h3>
+同一个 AppleID 好像最多支持 6-8 台设备使用，在 Quantumult X 的 设置 -> 其他设置 -> 最底部 ，正常正版授权的版本号后缀通常显示为蓝色；
+如果显示为红色或其它颜色，有可能功能受限 / 代理失效。
+
+
+
+
+</div>
+
+</div>
+</div>
+<script type="text/javascript" src="css/copytext.js"></script>
+<footer class="footer">
+<div class="footer_nav">
+Copyright &copy; 2026 天天科技教学
+<a href="https://www.kejitt.top/">首页</a> <a href="about_us.html" target="_blank">关于我们</a> <a href="privacy_policy.html" target="_blank">隐私政策</a> <a href="#">TOP↑</a></div>
+</footer>
+
+</body>
+</html>

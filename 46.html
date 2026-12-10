@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>红米路由器AX6000解锁SSH，操作非常简单，redmi ax6000 ssh 固件刷机</title>
+<link href="css/global.css" rel="stylesheet" type="text/css" />
+<link href="css/article_pc.css" rel="stylesheet" type="text/css" />
+<link href="css/article_app.css" rel="stylesheet" type="text/css" media="screen and (max-width:999px)" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-55EBF07KMP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-55EBF07KMP');
+</script>
+<style type="text/css">
+ol{padding:0; margin:0; padding-left:2em; margin-bottom:1.5em;}
+ol li{list-style:disc; line-height:2em;}
+h3{font-weight:bold; margin-top:1em; margin-bottom:0.5em; font-size:1.2em;}
+.ola li{padding: 0.2em 0;}
+.copy-content{word-break: break-all;}
+.container .left p strong{font-size:1.2em;}
+</style>
+</head>
+
+<body>
+<header class="header">
+<div class="inner">
+<div class="logo"><strong>天天科技</strong></div>
+<div class="nav">
+<a href="https://www.kejitt.top/">首页</a>
+<a href="router.html">路由器</a>
+<a href="tv01.html">电视相关</a>
+<a href="app.html">软件使用技巧</a>
+<a href="about_us.html" target="_blank">关于我们</a>
+</div>
+</div>
+</header>
+
+<div class="container">
+<div class="left">
+<h1>红米路由器AX6000解锁SSH，操作非常简单，redmi ax6000 ssh 固件刷机科学上网</h1>
+<div class="video">
+<p>本教程分为两个部分：前面是解锁SSH，下面第二部分是：<a href="#ax6000-vpn">AX6000安装ShellCrash科学上网</a>。<br>
+AX6000解锁SSH 视频教程：▶️ <a href="https://youtu.be/_xHcdINKQrs" target="_blank">https://youtu.be/_xHcdINKQrs</a><br>
+<h3>工具下载：<a href="https://github.com/aews/lyq/releases/download/ROM/putty.zip" target="_blank">点击下载>></a> | <a href="https://github.com/aews/lyq/releases/download/ROM/Redmi_AX6000.zip" target="_blank">固件下载>></a></h3>
+<p style="word-break: break-all;">
+<strong>一、开启TELNET：</strong><br>
+
+<strong>1.开启开发/调试模式</strong><br>
+http://192.168.31.1/cgi-bin/luci/;stok=XXXXXX/api/misystem/set_sys_time?timezone=%20%27%20%3B%20zz%3D%24%28dd%20if%3D%2Fdev%2Fzero%20bs%3D1%20count%3D2%202%3E%2Fdev%2Fnull%29%20%3B%20printf%20%27%A5%5A%25c%25c%27%20%24zz%20%24zz%20%7C%20mtd%20write%20-%20crash%20%3B%20<br><br>
+
+<strong>2.重启</strong><br>
+http://192.168.31.1/cgi-bin/luci/;stok=XXXXXX/api/misystem/set_sys_time?timezone=%20%27%20%3b%20reboot%20%3b%20<br><br>
+
+<strong>3.设置Bdata永久开启telnet</strong><br>  http://192.168.31.1/cgi-bin/luci/;stok=XXXXXX/api/misystem/set_sys_time?timezone=%20%27%20%3B%20bdata%20set%20telnet_en%3D1%20%3B%20bdata%20set%20ssh_en%3D1%20%3B%20bdata%20set%20uart_en%3D1%20%3B%20bdata%20commit%20%3B%20<br><br>
+
+<strong>4.重启</strong><br>
+http://192.168.31.1/cgi-bin/luci/;stok=XXXXXX/api/misystem/set_sys_time?timezone=%20%27%20%3b%20reboot%20%3b%20<br><br>
+
+<strong>二、开启SSH：</strong><br><br>
+
+连上telnet后运行下列命令：<br><br>
+<strong>1.修改root密码为admin</strong><br>
+echo -e 'admin\nadmin' | passwd root<br><br>
+
+<strong>2.固化SSH</strong><br>
+nvram set ssh_en=1<br>
+nvram set telnet_en=1<br>
+nvram set uart_en=1<br>
+nvram set boot_wait=on<br>
+nvram commit<br><br>
+
+<strong>3.永久开启SSH（重启不会关闭）：</strong><br>
+mkdir /data/auto_ssh &amp;&amp; cd /data/auto_ssh<br>
+curl -O https://fastly.jsdelivr.net/gh/lemoeo/AX6S@main/auto_ssh.sh<br>
+chmod +x auto_ssh.sh<br><br>
+
+uci set firewall.auto_ssh=include<br>
+uci set firewall.auto_ssh.type='script'<br>
+uci set firewall.auto_ssh.path='/data/auto_ssh/auto_ssh.sh'<br>
+uci set firewall.auto_ssh.enabled='1'<br>
+uci commit firewall<br><br>
+
+<strong>4.修改时区设置</strong><br>
+uci set system.@system[0].timezone='CST-8'<br>
+uci set system.@system[0].webtimezone='CST-8'<br>
+uci set system.@system[0].timezoneindex='2.84'<br>
+uci commit<br><br>
+
+<strong>5.关闭开发/调试模式</strong><br>
+mtd erase crash<br><br>
+
+<strong>6.重启</strong><br>
+reboot
+</p>
+
+<hr style="border:none; border-bottom:1px solid #EEE; margin-top:3em;">
+
+<h2><a id="ax6000-vpn" href="#ax6000-vpn"></a>红米路由器 AX6000 安装 ShellCrash 科学上网教程</h2>
+<p style="margin-bottom:0.5em;">
+视频教程：▶️ <a href="https://youtu.be/_IM0TQOse-Y" target="_blank">https://youtu.be/_IM0TQOse-Y</a><br><br>
+
+<strong>ShellCrash安装源：</strong></p>
+<p class="copy_layout">
+<span class="copy-text" id="copyButton9">复制</span>
+<span class="copy-content" id="copyText9">
+export url='https://testingcf.jsdelivr.net/gh/juewuy/ShellCrash@master' \<br>
+&nbsp;&nbsp;&amp;&amp; sh -c &quot;$(curl -kfsSl $url/install.sh)&quot; \<br>
+&nbsp;&nbsp;&amp;&amp; . /etc/profile &amp;&gt; /dev/null
+</span>
+</p>
+<p style="margin-bottom:0.5em;"><strong>备用安装源：</strong></p>
+<p class="copy_layout">
+<span class="copy-text" id="copyButton10">复制</span>
+<span class="copy-content" id="copyText10">
+export url='https://gh.jwsc.eu.org/master' \<br>
+&nbsp;&nbsp;&amp;&amp; sh -c &quot;$(curl -kfsSl $url/install.sh)&quot; \<br>
+&nbsp;&nbsp;&amp;&amp; . /etc/profile &amp;&gt; /dev/null
+</span>
+</p>
+
+<p><br>
+<strong>面板管理地址：</strong> <a href="http://192.168.31.1:9999/ui/" target="_blank">http://192.168.31.1:9999/ui/</a> （如果打不开，请按 Ctrl+F5 刷新）<br>
+<strong>我使用的机场：</strong><a href="https://kjvm.github.io/w/" target="_blank">点击查看>>
+</a></p>
+
+</div>
+
+</div>
+</div>
+<script type="text/javascript" src="css/copytext.js"></script>
+<footer class="footer">
+<div class="footer_nav">
+Copyright &copy; 2026 天天科技教学
+<a href="https://www.kejitt.top/">首页</a> <a href="about_us.html" target="_blank">关于我们</a> <a href="privacy_policy.html" target="_blank">隐私政策</a> <a href="#">TOP↑</a></div>
+</footer>
+
+</body>
+</html>

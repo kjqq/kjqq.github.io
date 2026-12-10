@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>小米Xiaomi万兆路由器 BE10000 解锁SSH和科学上网教程</title>
+<link href="css/global.css" rel="stylesheet" type="text/css" />
+<link href="css/article_pc.css" rel="stylesheet" type="text/css" />
+<link href="css/article_app.css" rel="stylesheet" type="text/css" media="screen and (max-width:999px)" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-55EBF07KMP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-55EBF07KMP');
+</script>
+</head>
+
+<body>
+<header class="header">
+<div class="inner">
+<div class="logo"><strong>天天科技</strong></div>
+<div class="nav">
+<a href="https://www.kejitt.top/">首页</a>
+<a href="router.html">路由器</a>
+<a href="tv01.html">电视相关</a>
+<a href="app.html">软件使用技巧</a>
+<a href="about_us.html" target="_blank">关于我们</a>
+</div>
+</div>
+</header>
+
+<div class="container">
+<div class="left">
+<h1>小米Xiaomi万兆路由器 BE10000 解锁SSH和科学上网教程</h1>
+<div class="video">
+<p>
+本教程一共分为两个部分，第一部分是解锁SSH，第二部分是安装ShellCrash科学上网。在小米原来的固件上安装科学上网软件，不影响路由器原有的功能，并且支持全屋翻墙上网。<br>
+视频教程：▶️ <a href="https://youtu.be/9iUMN0slDmw" target="_blank">https://youtu.be/9iUMN0slDmw</a>
+</p>
+<h2>第一步：小万兆路由器 解锁SSH教程</h2>
+<p>
+<strong>下载固件和SSH工具</strong><br>
+1、小米万兆路由器 固件 1.1.16 版本，<a href="https://github.com/aews/lyq/releases/download/ROM/miwifi_rc01_firmware_d6c13_1.1.16.bin" target="_blank">点击下载>></a><br>
+2、固件版本需要 ≤ 1.1.16，如果大于这个版本，请使用 <a href="https://bigota.miwifi.com/xiaoqiang/tools/MIWIFIRepairTool.x86.zip" target="_blank">小米路由器修复工具 </a>完成固件降级，降<a href="https://youtu.be/noBqKNq2MTk" target="_blank">级教程。</a><br>
+3、工具下载：<a href="https://github.com/aews/lyq/releases/download/ROM/putty.zip" target="_blank">Putty下载>></a> ，MAC使用Termius，<a href="https://termius.com/download" target="_blank">点击下载>></a><br>
+4、<a href="https://github.com/openwrt-xiaomi/xmir-patcher/archive/refs/heads/main.zip" target="_blank">xmir-patcher下载>></a> | <a href="https://gh-proxy.com/https://github.com/openwrt-xiaomi/xmir-patcher/archive/refs/heads/main.zip" target="_blank">备用下载>></a><br><br>
+
+SSH 默认用户名和密码为：root，可通过以下命令修改密码：<br>
+passwd root
+</p>
+<h2>第二步：小米Xiaomi万兆路由器 安装 ShellCrash 科学上网教程</h2>
+<p style="margin-bottom:0.5em;">安装源：</p>
+<p class="copy_layout">
+<span class="copy-text" id="copyButton1">复制</span>
+<span class="copy-content" id="copyText1">
+export url='https://testingcf.jsdelivr.net/gh/juewuy/ShellCrash@master' && sh -c "$(curl -kfsSl $url/install.sh)" && . /etc/profile &> /dev/null
+</span>
+</p>
+<p style="margin-bottom:0.5em;">备用安装源：</p>
+<p class="copy_layout">
+<span class="copy-text" id="copyButton2">复制</span>
+<span class="copy-content" id="copyText2">
+export url='https://testingcf.jsdelivr.net/gh/juewuy/ShellCrash@master' \<br>
+&& sh -c "$(curl -kfsSl $url/install.sh)" \<br>
+&& . /etc/profile &> /dev/null
+</span>
+</p>
+<p><br>
+<strong>面板管理地址：</strong> <a href="http://192.168.31.1:9999/ui/" target="_blank">http://192.168.31.1:9999/ui/</a> （如果打不开，请按 Ctrl+F5 刷新）<br>
+<strong>我使用的机场：</strong><a href="https://kjvm.github.io/w/" target="_blank">点击查看>>
+</a></p>
+
+</div>
+
+</div>
+</div>
+<script type="text/javascript" src="css/copytext.js"></script>
+<footer class="footer">
+<div class="footer_nav">
+Copyright &copy; 2026 天天科技教学
+<a href="https://www.kejitt.top/">首页</a> <a href="about_us.html" target="_blank">关于我们</a> <a href="privacy_policy.html" target="_blank">隐私政策</a> <a href="#">TOP↑</a></div>
+</footer>
+
+</body>
+</html>

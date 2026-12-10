@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>小米Xiaomi路由器 BE6500 Pro 解锁SSH和科学上网教程</title>
+<link href="css/global.css" rel="stylesheet" type="text/css" />
+<link href="css/article_pc.css" rel="stylesheet" type="text/css" />
+<link href="css/article_app.css" rel="stylesheet" type="text/css" media="screen and (max-width:999px)" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-55EBF07KMP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-55EBF07KMP');
+</script>
+<style type="text/css">
+ol{padding:0; margin:0; padding-left:2em; margin-bottom:1.5em;}
+ol li{list-style:disc; line-height:2em;}
+h3{font-weight:bold; margin-top:1em; margin-bottom:0.5em; font-size:1.2em;}
+.ola li{padding: 0.2em 0;}
+</style>
+</head>
+
+<body>
+<header class="header">
+<div class="inner">
+<div class="logo"><strong>天天科技</strong></div>
+<div class="nav">
+<a href="https://www.kejitt.top/">首页</a>
+<a href="router.html">路由器</a>
+<a href="tv01.html">电视相关</a>
+<a href="app.html">软件使用技巧</a>
+<a href="about_us.html" target="_blank">关于我们</a>
+</div>
+</div>
+</header>
+
+<div class="container">
+<div class="left">
+<h1>小米Xiaomi路由器 BE6500 Pro 解锁SSH和科学上网教程</h1>
+<div class="video">
+<p>本教程一共分为两个视频，第一个是解锁SSH，第二个是安装ShellCrash科学上网。在小米原来的固件上安装科学上网软件，不影响路由器原有的功能，并且支持全屋科学上网。<br>
+<h2>小米路由器 BE6500 Pro 解锁SSH教程</h2>
+视频教程：▶️ <a href="https://youtu.be/4BZsv3iNKf0" target="_blank">https://youtu.be/4BZsv3iNKf0</a>
+</p>
+<h2>第一步：下载固件和SSH工具</h2>
+<h3>下载固件和SSH工具</h3>
+<ol>
+<li>小米路由器 BE6500 Pro 固件 1.0.46 版本，<a href="https://github.com/uyez/lyq/releases/download/rom/miwifi_rd08_firmware_076b5_1.0.46.bin" target="_blank">点击下载>></a></li>
+<li>工具下载：<a href="https://github.com/aews/lyq/releases/download/ROM/putty.zip" target="_blank">Putty下载>></a> ，MAC使用Termius，<a href="https://termius.com/download" target="_blank">点击下载>></a></li>
+<li>固件版本需要是1.0.46，如果不是这个版本，请使用 <a href="https://bigota.miwifi.com/xiaoqiang/tools/MIWIFIRepairTool.x86.zip" target="_blank">小米路由器修复工具</a> 完成固件降级，<a href="https://youtu.be/noBqKNq2MTk" target="_blank">降级教程</a>。</li>
+</ol>
+
+<h2>第二步：解锁SSH</h2>
+<p style="margin-bottom:0.5em;">Windows用户可使用 命令提示符 、MacOS用户可使用 终端 ，输入下列代码开启小米路由器 BE6500Pro 的SSH功能。
+请将 替换成 stok 码，注意：每次登录路由器后台 stok 码会改变。</p>
+<p class="copy_layout">
+<span class="copy-text" id="copyButton1">复制</span>
+<span class="copy-content" id="copyText1">
+curl -X POST http://192.168.31.1/cgi-bin/luci/;stok=&lt;STOK&gt;/api/misystem/arn_switch -d &quot;open=1&amp;model=1&amp;level=%0Anvram%20set%20ssh_en%3D1%0A&quot;<br><br>
+
+curl -X POST http://192.168.31.1/cgi-bin/luci/;stok=&lt;STOK&gt;/api/misystem/arn_switch -d &quot;open=1&amp;model=1&amp;level=%0Anvram%20commit%0A&quot;<br><br>
+
+curl -X POST http://192.168.31.1/cgi-bin/luci/;stok=&lt;STOK&gt;/api/misystem/arn_switch -d &quot;open=1&amp;model=1&amp;level=%0Ased%20-i%20's%2Fchannel%3D.*%2Fchannel%3D%22debug%22%2Fg'%20%2Fetc%2Finit.d%2Fdropbear%0A&quot;<br><br>
+
+curl -X POST http://192.168.31.1/cgi-bin/luci/;stok=&lt;STOK&gt;/api/misystem/arn_switch -d &quot;open=1&amp;model=1&amp;level=%0A%2Fetc%2Finit.d%2Fdropbear%20start%0A&quot;
+</span>
+</p>
+<h2>第三步：登录路由器</h2>
+<ol class="ola">
+<li>通过SSH登录，用户名是：root，密码通过网站计算，<a href="https://miwifi.dev/ssh" target="_blank">密码计算网站>></a></li>
+<li>更改SSH登录密码，执行以下指令：（修改之后的用户名是：root，密码是：admin）
+<p class="copy_layout">
+<span class="copy-text" id="copyButton2">复制</span>
+<span class="copy-content" id="copyText2">
+nvram set ssh_en=1<br>
+nvram set telnet_en=1<br>
+nvram set uart_en=1<br>
+nvram set boot_wait=on<br>
+nvram commit<br>
+sed -i 's/channel=.*/channel=&quot;debug&quot;/g' /etc/init.d/dropbear<br>
+/etc/init.d/dropbear restart<br>
+echo -e 'admin\nadmin' | passwd root
+</span>
+</p>
+</li>
+<li>重启后自动开启SSH
+<p class="copy_layout">
+<span class="copy-text" id="copyButton3">复制</span>
+<span class="copy-content" id="copyText3">
+mkdir /data/auto_ssh &amp;&amp; cd /data/auto_ssh<br>
+curl -O https://fastly.jsdelivr.net/gh/lemoeo/AX6S@main/auto_ssh.sh<br>
+chmod +x auto_ssh.sh<br>
+./auto_ssh.sh install
+</span>
+</p>
+</li>
+</ol>
+<h2>第四步：固化SSH</h2>
+<ol class="ola">
+<li>用SSH工具登录路由器后分别执行以下指令，每次执行指令后路由器会重启。
+<p class="copy_layout">
+<span class="copy-text" id="copyButton4">复制</span>
+<span class="copy-content" id="copyText4">
+zz=$(dd if=/dev/zero bs=1 count=2 2&gt;/dev/null) ; printf '\xA5\x5A%c%c' $zz $zz | mtd write - crash<br>
+reboot
+</span>
+</p>
+</li>
+<li>执行指令后路由器会重启
+<p class="copy_layout">
+<span class="copy-text" id="copyButton5">复制</span>
+<span class="copy-content" id="copyText5">
+nvram set ssh_en=1<br>
+nvram set telnet_en=1<br>
+nvram set uart_en=1<br>
+nvram set boot_wait=on<br>
+nvram commit<br>
+bdata set ssh_en=1<br>
+bdata set telnet_en=1<br>
+bdata set uart_en=1<br>
+bdata set boot_wait=on<br>
+bdata commit<br>
+reboot
+</span>
+</p>
+</li>
+<li>执行指令后路由器会重启，重启后固化完成。
+<p class="copy_layout">
+<span class="copy-text" id="copyButton6">复制</span>
+<span class="copy-content" id="copyText6">
+mtd erase crash<br>
+reboot
+</span>
+</p>
+</li>
+</ol>
+
+<h2>第五步：升级固件</h2>
+<ol class="ola">
+<li>完成固化SSH后就可以升级固件了</li>
+<li>固件升级完之后，如果SSH无法登录，请使用SSH工具进行 Telnet 登录，用户名为：root，密码为：admin，如果路由器进行了恢复出厂设置，密码为通过网站计算的密码。</li>
+<li>通过Telnet登录，开启SSH，并修改root密码为admin：
+<p class="copy_layout">
+<span class="copy-text" id="copyButton7">复制</span>
+<span class="copy-content" id="copyText7">
+sed -i '/flg_ssh=`nvram get ssh_en`/{:loop; N; /\n.*channel=`\/sbin\/uci get \/usr\/share\/xiaoqiang\/xiaoqiang_version.version.CHANNEL`\n.*return 0\n.*fi/!b loop; d}' /etc/init.d/dropbear<br>
+/etc/init.d/dropbear restart<br>
+echo -e 'admin\nadmin' | passwd root
+</span>
+</p>
+</li>
+<li>重启后自动开启SSH
+<p class="copy_layout">
+<span class="copy-text" id="copyButton8">复制</span>
+<span class="copy-content" id="copyText8">
+mkdir /data/auto_ssh &amp;&amp; cd /data/auto_ssh<br>
+curl -O https://fastly.jsdelivr.net/gh/lemoeo/AX6S@main/auto_ssh.sh<br>
+chmod +x auto_ssh.sh<br><br>
+uci set firewall.auto_ssh=include<br>
+uci set firewall.auto_ssh.type='script'<br>
+uci set firewall.auto_ssh.path='/data/auto_ssh/auto_ssh.sh'<br>
+uci set firewall.auto_ssh.enabled='1'<br>
+uci commit firewall
+</span>
+</p>
+</li>
+</ol>
+
+<h2>小米路由器 BE6500 Pro 安装 ShellCrash 科学上网教程</h2>
+<p style="margin-bottom:0.5em;"><strong>ShellCrash安装源：</strong></p>
+<p class="copy_layout">
+<span class="copy-text" id="copyButton9">复制</span>
+<span class="copy-content" id="copyText9">
+export url='https://testingcf.jsdelivr.net/gh/juewuy/ShellCrash@master' \<br>
+&nbsp;&nbsp;&amp;&amp; sh -c &quot;$(curl -kfsSl $url/install.sh)&quot; \<br>
+&nbsp;&nbsp;&amp;&amp; . /etc/profile &amp;&gt; /dev/null
+</span>
+</p>
+<p style="margin-bottom:0.5em;"><strong>备用安装源：</strong></p>
+<p class="copy_layout">
+<span class="copy-text" id="copyButton10">复制</span>
+<span class="copy-content" id="copyText10">
+export url='https://gh.jwsc.eu.org/master' \<br>
+&nbsp;&nbsp;&amp;&amp; sh -c &quot;$(curl -kfsSl $url/install.sh)&quot; \<br>
+&nbsp;&nbsp;&amp;&amp; . /etc/profile &amp;&gt; /dev/null
+</span>
+</p>
+
+<p><br>
+<strong>面板管理地址：</strong> <a href="http://192.168.31.1:9999/ui/" target="_blank">http://192.168.31.1:9999/ui/</a> （如果打不开，请按 Ctrl+F5 刷新）<br>
+<strong>我使用的机场：</strong><a href="https://kjvm.github.io/w/" target="_blank">点击查看>>
+</a></p>
+
+</div>
+
+</div>
+</div>
+<script type="text/javascript" src="css/copytext.js"></script>
+<footer class="footer">
+<div class="footer_nav">
+Copyright &copy; 2026 天天科技教学
+<a href="https://www.kejitt.top/">首页</a> <a href="about_us.html" target="_blank">关于我们</a> <a href="privacy_policy.html" target="_blank">隐私政策</a> <a href="#">TOP↑</a></div>
+</footer>
+
+</body>
+</html>
